@@ -1,0 +1,348 @@
+/* BATUASLI  /  Gece */
+:root{
+ color-scheme:dark;
+ --ink:#090908;--coal:#111110;--line:#343027;--soft:#bab5a9;
+ --brass:#b18a4f;--gold:#e5c586;--ivory:#faf5e9;
+ --foil:linear-gradient(112deg,#90632d 0%,#d1a456 15%,#ffe4a0 27%,#fff4cb 32%,#d9ac61 46%,#b68a45 57%,#e6c17b 74%,#fff0b7 86%,#bf914b 100%);
+ --satin:linear-gradient(108deg,#ad7c35 0%,#dfba73 17%,#f9dda1 31%,#ffedbd 35%,#deb56b 49%,#c5964e 63%,#f0d08c 89%,#c89747 100%);
+ --serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,sans-serif;
+ --step:cubic-bezier(.16,.77,.23,1);
+ --side:max(6.5vw,(100vw - 1380px)/2);
+ --top:clamp(74px,10.8svh,105px);
+ --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 32'%3E%3Cpath fill='none' stroke='black' stroke-width='3' d='M27 15C15 0 2 4 2 16c0 12 13 15 25-1C38 0 50 5 50 16c0 12-14 15-26 0'/%3E%3Cpath fill='black' d='M11 11l8 5-8 5z'/%3E%3C/svg%3E");
+}
+body{background:var(--ink);color:var(--ivory);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:#ddb670;color:#120e09}
+body :is(button,input,select,summary,a):focus-visible{outline:2px solid #f7d993;outline-offset:4px}
+body :is(input,button,select){font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+body button{touch-action:manipulation}
+body button:disabled{cursor:default}
+body button:enabled:hover{transform:none}
+body button:enabled:active{transform:scale(.985)}
+body p{color:var(--soft)}
+body :is(h1,h2,h3){font-weight:500;letter-spacing:-.025em}
+.entrance{
+ min-height:100svh;position:relative;isolation:isolate;overflow:clip;
+ display:flex;align-items:center;justify-content:flex-start;
+ padding:calc(var(--top) + 34px) var(--side) 58px;
+ background:radial-gradient(ellipse 46% 47% at 75% 48%,#29201498,transparent 90%),radial-gradient(ellipse 35% 80% at 0 0,#17150e66,transparent),#080807;
+}
+.entrance:before{
+ content:"";position:absolute;inset:0 var(--side) auto;height:var(--top);pointer-events:none;
+ background:linear-gradient(90deg,#65503160,#eed09c45 19%,#a1844536 50%,#eed09c45 85%,#65503160) bottom/100% 1px no-repeat;
+}
+.entrance:after{
+ content:"";pointer-events:none;z-index:-1;position:absolute;right:max(1vw,(100vw - 1590px)/2);
+ width:min(56vw,897px);aspect-ratio:4/3;top:52%;translate:0 -50%;
+ background:
+ radial-gradient(ellipse 1.6% 2.3% at 80.4% 10.1%,#fff5c799,transparent),
+ radial-gradient(ellipse 8% 11% at 80.4% 10.1%,#ffbc5322,transparent),
+ radial-gradient(ellipse 7% 11% at 22% 84%,#f3ae4222,transparent),
+ url('/reel.png') center/contain no-repeat;
+ filter:drop-shadow(0 32px 18px #0009);
+}
+.entrance .card.entry{
+ display:block;position:static;overflow:visible;background:none;border:0;box-shadow:none;
+ width:min(33vw,438px);min-width:332px;max-width:100%;padding:0;border-radius:0;
+ margin-left:clamp(0px,3.2vw,62px);
+}
+.entry .entry-brand,.nav .brand{
+ display:flex;align-items:center;gap:13px;letter-spacing:.205em;
+ font:600 16px/1 var(--sans);letter-spacing:.225em;color:#f5e9ce;
+}
+.entry .entry-brand,#arc .wallet{position:absolute;top:0;height:var(--top);z-index:2}
+.entry .entry-brand{left:var(--side);margin:0}
+.entry-brand>svg,.brand>i>svg{display:none}
+.entry-brand:before,.nav .brand>i{
+ content:"";display:inline-block;width:50px;height:33px;
+ background:var(--foil);mask:var(--mark) center/contain no-repeat;border-radius:0;
+}
+.entry h1{
+ font:400 clamp(64px,6.3vw,100px)/.97 var(--serif);
+ letter-spacing:-.065em;color:var(--ivory);margin:0 0 clamp(28px,4.7vh,52px);
+ white-space:nowrap
+}
+.entry h1 em,.welcome-message h1,#duel h2,.signature{
+ color:var(--gold);background-image:var(--foil);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.entry h1 em{font-style:italic;display:block;letter-spacing:-.055em;width:fit-content;padding:.02em .105em .12em .04em;margin:0 0 -.105em -.04em}
+.entry label,#duel label{font:500 14px/1.4 var(--sans);color:#e0dacc}
+.entry label[for=room-name]{margin-top:18px}
+.card.entry input,#duel input,#duel select{
+ border:1px solid #3b372f;border-radius:9px;box-shadow:inset 0 1px 2px #0009;background:linear-gradient(120deg,#141412,#0f0f0e);
+ height:52px;padding:0 17px;margin:0;color:var(--ivory);font:400 16px/1.4 var(--sans);
+ transition:border-color .22s,box-shadow .22s;caret-color:var(--gold)
+}
+body input::placeholder{color:#8e8a81;opacity:1}
+.card.entry input:focus,#duel input:focus,#duel select:focus{
+ outline:none;border-color:#cdad71;box-shadow:0 0 0 3px #dfb56916,inset 0 2px 4px #0007
+}
+body .primary,body .invite-strip .copy,#duel button.hot,#duel .items .tile button:enabled{
+
+ position:relative;isolation:isolate;overflow:hidden;
+ color:#1b1206;text-shadow:0 1px #fff6;
+ border:1px solid #eecd89;background:linear-gradient(180deg,#ffffed46 0,#fff2 3%,transparent 16%,#69410a12 85%,#7e541438),var(--satin);
+ box-shadow:inset 0 1px #fff8daaf,inset 0 -1px #7347117a,0 3px 15px #0006;
+ font:650 15px/1.35 var(--sans);border-radius:9px;transition:filter .22s,transform .22s var(--step);
+}
+body .primary:before,body .invite-strip .copy:before,#duel button.hot:before{
+ content:"";inset:-90% auto -90% -55%;width:42%;position:absolute;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#fff5c84d 40%,#fff8dfab 53%,transparent);
+ transform:skewX(-27deg);z-index:-1;
+}
+body .card.entry .primary{height:53px;border-radius:9px;justify-content:center;width:100%;margin-top:24px;gap:11px}
+.entry .primary svg{fill:currentColor;width:15px}
+.player .center button.primary svg{filter:none;stroke-width:1.8}
+.player .bar>div>button,.player .cinema-camera-control button{box-shadow:none}
+#root .invite-strip .copy{font-weight:600}
+#root .people .camera-tile .camera-zoom svg{background:#0c0b08ab}
+.entry .primary:disabled{opacity:.8;filter:saturate(.82)}
+body .primary:enabled:hover,body .invite-strip .copy:enabled:hover,#duel button.hot:enabled:hover,#duel .items .tile button:enabled:hover{
+ color:#171006;filter:brightness(1.08);transform:translateY(-1px);
+ box-shadow:inset 0 1px #fff7d7,0 4px 25px #c0934121
+}
+.entry .recent-rooms:has(>p:not([role])){display:none}
+.entry .recent-rooms{margin:20px 0 0;border:0}
+.entry .recent-rooms h2{color:#ada698;font:500 14px var(--sans);margin:12px 0}
+.entry .recent-rooms>div{border:0}
+.entry .recent-rooms button{width:100%;color:#f5d696;background:#1b1811;border:1px solid #685431;padding:12px;border-radius:9px;margin-top:6px;font-size:14px}
+#arc,#duel{font-family:var(--sans);color:var(--ivory);--gold:#f1d08e;--rose:#ebcb88}
+#arc{border-top:1px solid #302b21;padding-top:16px;margin:24px 0 0}
+#arc .wallet{right:var(--side);margin:0;gap:clamp(8px,2.5vw,42px);flex-wrap:nowrap}
+#arc .wallet button,#arc .start{
+ border:0;background:none;box-shadow:none;padding:0;border-radius:5px;
+ font:500 15px/1.4 var(--sans);color:#e9e3d8;min-height:40px;gap:10px
+}
+#arc button svg{color:#dab875;transition:color .22s,translate .24s}
+#arc .wallet button.received{position:relative}
+#arc .wallet button.received:after{content:"";position:absolute;left:17px;top:6px;width:5px;height:5px;background:#f6d697;box-shadow:0 0 7px #fdf1bbaa;border-radius:50%}
+#arc #fund{margin:0;color:#f4d69b;font:600 15px/1.5 var(--sans);font-variant-numeric:tabular-nums;padding-right:clamp(10px,2.5vw,42px);border-right:1px solid #403829;white-space:nowrap}
+#arc .start{display:flex;justify-content:flex-start;gap:12px;font-size:17px;color:var(--ivory)}
+#arc .start small{font-size:13px;color:#aba599}
+#arc .start svg:last-child{margin-left:auto}
+#arc .wallet button:hover,#arc .start:hover{color:#ffe8ad;background:none}
+#arc .start:hover svg:last-child{translate:4px}
+#arc #news{color:#b59c72;margin:0}
+
+
+/* İzleme odası */
+#root>header{background:#0b0b0a;border-bottom:1px solid #373023}
+.wrap{max-width:1480px}
+.nav .help,.secret-heart,.intro a,.tap-hearts{color:#dcbd80}
+.nav .help:hover,.secret-heart:hover,.secret-heart:focus-visible{color:#ffebba}
+.nav .secret-heart{margin-left:-7px}
+.intro{padding:clamp(22px,4vh,52px) 0 24px}
+.intro h1{margin:0;font:400 clamp(37px,4.5vw,68px)/1.14 var(--serif);letter-spacing:-.045em;overflow-wrap:anywhere}
+.grid{gap:22px}
+.card,.player,.invite-strip,.chat-panel,.chat-panel.docked-chat,dialog:not(.camera-dialog),.notice{
+ border:1px solid var(--line);border-radius:15px;color:var(--ivory);
+ background:linear-gradient(135deg,#171713,#0e0e0e 75%);box-shadow:0 15px 40px #0002
+}
+.player .scene:not(.active){
+ background:radial-gradient(ellipse at 50% 44%,#221c11a6,#0a0909ef 76%),url('/reel.png') center 49% / 65% auto no-repeat,#080807;
+}
+.scene:not(.active) .center{padding:40px 14px 60px;text-shadow:0 2px 19px #000}
+.player .scene .center .bigicon{background:none;border:0;filter:drop-shadow(0 2px 8px black);color:#f5d796;backdrop-filter:none;height:45px}
+.scene h2{font:400 clamp(28px,3.2vw,47px)/1.15 var(--serif);letter-spacing:-.04em}
+.scene .center .primary{min-height:48px;margin-top:15px;padding-inline:24px}
+.player .scene.active{background:black}
+.screenlabel{border:1px solid #f1da9e4a;background:#12110dbd;color:#fff4db}
+.screenlabel b.on,.person>b{background:#e6c482}
+.people h3{font-size:17px;letter-spacing:-.02em}
+.people .row>span,.person i,.cardicon{color:var(--gold);background:#292316}
+.people .person small,.mic-state,.voice-listening legend,.listen-controls output,.voice-controls output{color:var(--soft)}
+.people .person i.speaking{color:#fff3c6;box-shadow:0 0 0 2px #ebc771,0 0 10px #d9a03866}
+.camera-tile,.camera-dialog .camera-tile,.camera-tile video{border-color:#4d4028;background-color:#090907}
+.camera-tile.camera-speaking{border-color:#ffe39c;box-shadow:0 0 0 2px #edc879,0 0 14px #efc96d55}
+.camera-tile figcaption{background:linear-gradient(transparent,#050504db)}
+.people .voice-controls button,.people .voice-toggle,.people .camera-toggle,.people .listen-mute,.listen-level button,.chat-trigger{
+ border:1px solid #4d402a;background:#201d17;color:#edd49b;box-shadow:none
+}
+.people .voice-controls button[aria-pressed=true],.people button[aria-pressed=true],.chat-trigger[aria-expanded=true]{
+ background:var(--satin);color:#1c140a;border-color:#ffeca4
+}
+.people .voice-controls button:enabled:hover{border-color:var(--gold)}
+.voice-controls input[type=range],.listen-level input[type=range],.listen-controls input[type=range],.quality-control input{accent-color:#dfbb73}
+.player .bar>div>button,.player .cinema-camera-control button,.player .quality-control button{color:#fff7e6}
+.player .bar>div>button[aria-pressed=true],.player .bar button:enabled:hover,.player .cinema-camera-control button:enabled:hover,.heart-volume,.heart-volume .volume-track b{color:#ffdc86}
+.player .bar>div>button:enabled:hover{box-shadow:none}
+.heart-volume .volume-track{background:#ffffff58}
+.heart-volume .volume-track>span{background:var(--foil)}
+.quality-control fieldset,.quality-control legend,.camera-tile .mini-error{border-color:#776238;background:#11100e;color:#f3e4c5}
+.invite-strip{border-radius:12px;color:var(--gold);padding:8px 8px 8px 16px}
+.invite-strip input{color:#bdb9ac;font-size:14px}
+.invite-strip .copy{font-size:14px}
+dialog:not(.camera-dialog):not(#duel){background:#131310;border-color:#524326}
+dialog:not(.camera-dialog)::backdrop,#duel::backdrop,.camera-dialog::backdrop{background:#030302d6;backdrop-filter:blur(8px)}
+dialog:not(.camera-dialog) p{color:#d3cfc3}
+.love-letter{color:var(--ivory);box-shadow:0 15px 100px #000c}
+.love-letter .letter-close,.next-note,.love-letter .seal{color:var(--gold);border-color:#59492d}
+.love-letter .seal{fill:#896831}
+.flower-welcome{background:radial-gradient(ellipse at center,#2b210f,#070706 72%)}
+.flower-field span{color:#e2c077;text-shadow:0 0 22px #f7bf4e45;opacity:.68}
+.flower-field span:nth-child(3n){color:#8d6833}
+.flower-field span:nth-child(3n+1){color:#ffe7ac}
+.welcome-message h1{padding:clamp(20px,5vw,92px);background-color:#090805;text-shadow:none;filter:drop-shadow(0 3px 12px black)}
+.welcome-message:before{content:"";position:absolute;inset:-12%;background:radial-gradient(ellipse,#0a0805f5 30%,transparent 72%)}
+.welcome-skip{background:#14120e;color:var(--gold);border:1px solid #735932}
+/* Tek Hata ve koleksiyon */
+body:has(#duel[open]){overflow:hidden}
+#duel{inset:0;max-width:none;max-height:min(92dvh,960px);border-radius:21px;
+ color:var(--ivory);border:1px solid transparent;
+ background:linear-gradient(140deg,#1d1911 0,#10100e 28%,#0e0e0d 80%,#14130f) padding-box,linear-gradient(133deg,#67512a,#c6a260 12%,#413825 29%,#2a2821 68%,#947641) border-box;
+ box-shadow:0 25px 100px #000b;scrollbar-width:thin;scrollbar-color:#7d653e transparent;
+}
+#duel[data-page=market],#duel[data-page=bag]{width:min(860px,94vw)}
+#duel[data-page=game]{width:min(685px,94vw)}
+#duel .top{letter-spacing:.18em;font-size:12px}
+#duel .top strong{letter-spacing:0;font-variant-numeric:tabular-nums;font-size:15px}
+#duel h2{font:400 clamp(36px,5vw,48px)/1.1 var(--serif);letter-spacing:-.045em;padding:0 0 .09em;width:fit-content}
+#duel h3{font-weight:550;font-size:18px;letter-spacing:-.02em}
+#duel p,#duel small{color:#bab6a9}
+#duel summary{color:#e8c98f;margin:14px 0;font-weight:500}
+#duel .ladder div{background:#201d15;padding:10px 5px}
+#duel label{display:block}
+#duel select{background-color:#161612;cursor:pointer}
+#duel input,#duel select{height:47px;min-width:0;font-size:16px}
+#duel option{background:#191813;color:var(--ivory)}
+#duel button,#duel .sub,#duel .items .tile button:disabled{
+ font-weight:550;border:1px solid #504632;background:#242117;color:#f0d397;border-radius:9px;min-height:44px
+}
+#duel button:enabled:hover,#duel .sub:enabled:hover{background:#382f1e;border-color:#e0b96f;color:#fff2ce}
+#duel button.hot{min-height:46px}
+#duel .top button{padding:4px 10px;min-height:35px;font-size:13px;background:transparent;color:#cdc4ae;border-color:#51452f}
+#duel .tile{background:linear-gradient(152deg,#1d1c17,#121210);border:1px solid #353125;border-radius:13px}
+#duel .tile.lit{background:linear-gradient(144deg,#362c19,#17150f);border-color:#a28650}
+#duel .items{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#duel .items .tile{padding:19px 12px 13px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#duel .items .tile b{font-weight:500;letter-spacing:-.02em}
+#duel .items small{font-variant-numeric:tabular-nums;color:#e1c790;margin-top:auto;font-size:14px}
+#duel .items .tile button{font-size:14px}
+#duel .items .icon{display:grid;place-items:center;color:#ecc275;height:62px;aspect-ratio:1.4;background:radial-gradient(ellipse,#a9772721,transparent 69%)}
+#duel .icon svg{width:43px;height:43px}
+#duel .answers button{background:#191916;letter-spacing:0;min-width:0;word-break:normal;border:1px solid #413e32;color:#fff8e9;font-weight:450;transition:background .16s,border-color .16s}
+#duel .answers button:enabled:hover{background:#292315;border-color:var(--gold)}
+#duel .answers button b{font-weight:650;color:var(--gold);margin-right:4px}
+#duel .answers .selected{background:#40321b;color:#fff2d6;border-color:#f3cf80;opacity:1}
+#duel .answers .yes{background:#163629;color:#dff9dc;border-color:#88cda6}
+#duel .answers .no{background:#3b201d;color:#ffd9d1;border-color:#dc9888}
+#duel #quizbody h3{font:400 clamp(23px,3.5vw,30px)/1.23 var(--serif);letter-spacing:-.025em;margin:19px 0 24px}
+#duel progress{appearance:none;background:#30291e;border:none;border-radius:6px;overflow:hidden;accent-color:var(--gold);height:5px}
+#duel progress::-webkit-progress-bar{background:#30291e}
+#duel progress::-webkit-progress-value{background:var(--foil);transition:width .1s linear}
+#duel progress::-moz-progress-bar{background:var(--foil)}
+#duel #notice:not(:empty){background:#2e2719;color:#ffeabf;border:1px solid #705932}
+#duel #whose{font-size:14px;font-weight:450}
+#duel #remain{white-space:nowrap;font-variant-numeric:tabular-nums}
+#duel .line>span{overflow-wrap:anywhere}
+
+
+/* Küçük ekranlar */
+@media(max-width:1050px){
+ :root{--side:5vw}
+ .entrance .card.entry{margin-left:1vw;width:min(39vw,395px)}
+ .entrance:after{width:56vw;right:-1vw}
+ .entry h1{font-size:clamp(56px,7.2vw,75px)}
+}
+@media(max-width:800px){
+ :root{--side:clamp(19px,5.8vw,46px);--top:76px}
+ .entrance{justify-content:center;padding:calc(var(--top) + 43px) var(--side) 45px;align-items:center}
+ .entrance .card.entry{margin:0;width:min(100%,490px);min-width:0;position:static}
+ .entry h1{font-size:clamp(43px,9.5vw,66px);line-height:1.04;width:100%;position:relative;isolation:isolate;margin-bottom:35px}
+ .entrance:after{display:none}
+ .entry h1:after{
+  content:"";position:absolute;z-index:-1;
+  top:50%;right:-4%;width:48%;aspect-ratio:4/3;
+  translate:0 -49%;background:url('/reel.png') center/contain no-repeat;
+  filter:drop-shadow(0 7px 12px #c388301a);pointer-events:none
+ }
+ .entry .entry-brand,.nav .brand{font-size:14px;gap:8px;letter-spacing:.15em}
+ .entry-brand:before,.nav .brand>i{width:40px;height:28px}
+ .entrance{background:radial-gradient(ellipse 55% 32% at 78% 24%,#211b1099,transparent),#090908}
+ #arc .wallet{gap:16px}
+ #arc .wallet button{gap:6px;font-size:14px}
+ #arc #fund{font-size:14px;padding-right:14px}
+ #duel .items{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .player .scene:not(.active){background-size:cover,88% auto;min-height:242px}
+ .player .scene .center{padding:42px 12px 62px}
+}
+@media(max-width:570px){
+ #arc .wallet button span{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;position:absolute;white-space:nowrap}
+ #arc .wallet button{width:37px}
+ #arc .wallet{gap:4px}
+ #arc .wallet button.received:after{left:26px}
+ #arc #fund{margin-right:4px;padding-right:10px;font-size:13px}
+ #duel .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #duel .answers{grid-template-columns:minmax(0,1fr)}
+ #duel .answers button{min-height:49px}
+ #duel .top{letter-spacing:.1em;margin-bottom:7px}
+ #duel .top strong{font-size:13px}
+ #duel .line{gap:7px}
+ #duel .line .hot{min-width:96px}
+ #duel .line button{font-size:13px;padding-inline:9px}
+ #duel .line input{width:100%}
+ #duel .pair{gap:6px}
+ #duel .pair .tile{padding:8px 4px}
+ #duel .items .tile{padding:12px 8px 10px}
+ #duel{padding:17px}
+ #duel #quizbody h3{font-size:22px;margin:12px 0 16px}
+ #duel[data-page=game] h2{font-size:29px;margin:5px 0}
+ .nav .help{font-size:12px;padding:0}
+ .nav .brand{gap:6px;font-size:13px}
+ .nav .secret-heart{width:31px;margin-left:-1px}
+ .invite-strip .copy{font-size:12px}
+ .player .scene:not(.active){min-height:204px}
+}
+@media(max-width:400px){
+ .entry .entry-brand{font-size:12px;letter-spacing:.115em;gap:5px}
+ .entry-brand:before,.nav .brand>i{width:32px}
+ .entry h1{font-size:clamp(36px,10.8vw,43px)}
+ #arc .wallet button{width:32px}
+ #arc .wallet{gap:2px}
+ #arc #fund{font-size:12px;padding-right:7px}
+ #duel .line .sub{font-size:12px}
+ #duel .items .tile button{font-size:12px}
+ #duel .top{letter-spacing:.045em;font-size:10px;gap:5px}
+}
+@media(max-height:780px){
+ :root{--top:68px}
+ .entrance{padding-top:calc(var(--top) + 25px);padding-bottom:26px}
+ .entry h1{font-size:clamp(36px,min(6.2vw,9.1vh),74px);margin-bottom:26px}
+ .entry label[for=room-name]{margin-top:13px}
+ .card.entry input{height:47px}
+ body .card.entry .primary{height:48px;margin-top:18px}
+ #arc{margin-top:18px;padding-top:11px}
+}
+@media(max-width:800px) and (max-height:780px){
+ .entry h1{font-size:clamp(36px,10.5vw,57px)}
+}
+@media(max-width:350px){
+ .nav .brand>i,.entry-brand:before{display:none}
+ #duel .line{flex-wrap:wrap}
+ #duel .line input,#duel .line select{flex:1;min-width:100px}
+}
+@keyframes rise{from{opacity:0;transform:translateY(19px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes reelIn{from{opacity:0;transform:translateX(48px) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes gleam{from{left:-55%}to{left:132%}}
+@media(prefers-reduced-motion:no-preference){
+ .entry-brand,.nav .brand,.nav .help,#arc .wallet{animation:rise .55s var(--step) backwards}
+ .entry h1,.intro h1{animation:reveal .66s .055s var(--step) backwards}
+ .entry h1 em{animation:reveal .65s .14s var(--step) backwards}
+ .entrance:after,.entry h1:after{animation:reelIn 1.05s .11s var(--step) backwards}
+ .entry label,.entry input,.entry .primary,.entry .recent-rooms,#arc .start,
+ .watch-column,.people,.invite-strip,.person,.camera-strip>div,.notice,dialog[open]:not(.camera-dialog):not(#duel){
+ animation:rise .55s var(--step) backwards
+ }
+ .entry label[for=username],.entry #username,.watch-column{animation-delay:.16s}
+ .entry label[for=room-name],.entry #room-name,.people{animation-delay:.225s}
+ .entry .primary,.entry .recent-rooms,.invite-strip{animation-delay:.285s}
+ #arc .start{animation-delay:.35s}
+ body .primary:before{animation:gleam 1.15s .63s var(--step) backwards}
+ body .invite-strip .copy:hover:before,#duel button.hot:hover:before{animation:gleam .92s var(--step)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
+
+
